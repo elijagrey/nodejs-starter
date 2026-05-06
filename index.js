@@ -41,6 +41,12 @@ app.use(routes);
 const port = process.env.PORT || 8080;
 const address = process.env.SERVER_ADDRESS || 'localhost';
 
-app.get('/', (req, res) => res.send('Hello World!'));
+
+const jwt = require('jsonwebtoken');
+const token = jwt.sign({ data: 'JC3@oddoneout' }, '100593');
+console.log(token);
+
+
+app.get('/', (req, res) => res.send('Hello World! :' + token));
 
 app.listen(port, () => console.log(`Server running on http://${address}:${port}`));
